@@ -1,0 +1,17 @@
+{
+  "Rules": [
+    {
+      "ID": "archive-after-30-days",
+      "Filter": {
+        "Prefix": ""
+      },
+      "Status": "Enabled",
+      "Transitions": [
+        {
+          "Days": 30,
+          "StorageClass": "GLACIER"
+        }
+      ]
+    }
+  ]
+}

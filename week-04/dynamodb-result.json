@@ -1,0 +1,16 @@
+{
+    "Item": {
+        "L_SystemPrice": {
+            "N": "450000"
+        },
+        "L_ListingID": {
+            "S": "R100001"
+        },
+        "L_Keyword2": {
+            "N": "3"
+        },
+        "L_City": {
+            "S": "Sacramento"
+        }
+    }
+}

@@ -1,0 +1,550 @@
+module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-05a621fc78ef9f093]
+module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-0dee8917d7effc765]
+module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-0e3736cb9149f5553]
+module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-0bef8d13cad273df4]
+module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-07f30d4937236b64c]
+module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-024b3feece35053a7]
+module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-0357a6581b52b1e90]
+module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-0c3ae931bfc7837d0]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0c05cba7b350ec9c1]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-02e4ccb0e0a4a646d]
+module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-056fdd863c3a947c1]
+module.vpc.aws_eip.nat[0]: Refreshing state... [id=eipalloc-06976b95356cede0f]
+module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-024b3feece35053a71080289494]
+module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-0379b1a7700779069]
+module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-08c4e6076a49a53be]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-0860e1d92e98def4f]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0b0fe44d3b437e3e8]
+module.vpc.aws_nat_gateway.this[0]: Refreshing state... [id=nat-02e9066f05aee62a1]
+module.vpc.aws_route.private_nat_gateway[0]: Refreshing state... [id=r-rtb-056fdd863c3a947c11080289494]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # module.vpc.aws_default_network_acl.this[0] will be destroyed
+  - resource "aws_default_network_acl" "this" {
+      - arn                    = "arn:aws:ec2:us-east-1:<account-id>:network-acl/acl-0357a6581b52b1e90" -> null
+      - default_network_acl_id = "acl-0357a6581b52b1e90" -> null
+      - id                     = "acl-0357a6581b52b1e90" -> null
+      - owner_id               = "<account-id>" -> null
+      - subnet_ids             = [
+          - "subnet-02e4ccb0e0a4a646d",
+          - "subnet-07f30d4937236b64c",
+          - "subnet-0bef8d13cad273df4",
+          - "subnet-0c05cba7b350ec9c1",
+        ] -> null
+      - tags                   = {
+          - "Name"    = "training-vpc-tf-default"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - tags_all               = {
+          - "Name"    = "training-vpc-tf-default"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - vpc_id                 = "vpc-05a621fc78ef9f093" -> null
+
+      - egress {
+          - action          = "allow" -> null
+          - from_port       = 0 -> null
+          - icmp_code       = 0 -> null
+          - icmp_type       = 0 -> null
+          - ipv6_cidr_block = "::/0" -> null
+          - protocol        = "-1" -> null
+          - rule_no         = 101 -> null
+          - to_port         = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+      - egress {
+          - action          = "allow" -> null
+          - cidr_block      = "0.0.0.0/0" -> null
+          - from_port       = 0 -> null
+          - icmp_code       = 0 -> null
+          - icmp_type       = 0 -> null
+          - protocol        = "-1" -> null
+          - rule_no         = 100 -> null
+          - to_port         = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - ingress {
+          - action          = "allow" -> null
+          - from_port       = 0 -> null
+          - icmp_code       = 0 -> null
+          - icmp_type       = 0 -> null
+          - ipv6_cidr_block = "::/0" -> null
+          - protocol        = "-1" -> null
+          - rule_no         = 101 -> null
+          - to_port         = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+      - ingress {
+          - action          = "allow" -> null
+          - cidr_block      = "0.0.0.0/0" -> null
+          - from_port       = 0 -> null
+          - icmp_code       = 0 -> null
+          - icmp_type       = 0 -> null
+          - protocol        = "-1" -> null
+          - rule_no         = 100 -> null
+          - to_port         = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.vpc.aws_default_route_table.default[0] will be destroyed
+  - resource "aws_default_route_table" "default" {
+      - arn                    = "arn:aws:ec2:us-east-1:<account-id>:route-table/rtb-0e3736cb9149f5553" -> null
+      - default_route_table_id = "rtb-0e3736cb9149f5553" -> null
+      - id                     = "rtb-0e3736cb9149f5553" -> null
+      - owner_id               = "<account-id>" -> null
+      - propagating_vgws       = [] -> null
+      - route                  = [] -> null
+      - tags                   = {
+          - "Name"    = "training-vpc-tf-default"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - tags_all               = {
+          - "Name"    = "training-vpc-tf-default"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - vpc_id                 = "vpc-05a621fc78ef9f093" -> null
+
+      - timeouts {
+          - create = "5m" -> null
+          - update = "5m" -> null
+        }
+    }
+
+  # module.vpc.aws_default_security_group.this[0] will be destroyed
+  - resource "aws_default_security_group" "this" {
+      - arn                    = "arn:aws:ec2:us-east-1:<account-id>:security-group/sg-0dee8917d7effc765" -> null
+      - description            = "default VPC security group" -> null
+      - egress                 = [] -> null
+      - id                     = "sg-0dee8917d7effc765" -> null
+      - ingress                = [] -> null
+      - name                   = "default" -> null
+      - owner_id               = "<account-id>" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name"    = "training-vpc-tf-default"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - tags_all               = {
+          - "Name"    = "training-vpc-tf-default"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - vpc_id                 = "vpc-05a621fc78ef9f093" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_eip.nat[0] will be destroyed
+  - resource "aws_eip" "nat" {
+      - allocation_id            = "eipalloc-06976b95356cede0f" -> null
+      - arn                      = "arn:aws:ec2:us-east-1:<account-id>:elastic-ip/eipalloc-06976b95356cede0f" -> null
+      - association_id           = "eipassoc-02a015ddc6ab5c41f" -> null
+      - domain                   = "vpc" -> null
+      - id                       = "eipalloc-06976b95356cede0f" -> null
+      - network_border_group     = "us-east-1" -> null
+      - network_interface        = "eni-0263b2a1a984ed809" -> null
+      - private_dns              = "ip-10-1-1-24.ec2.internal" -> null
+      - private_ip               = "10.1.1.24" -> null
+      - public_dns               = "ec2-52-22-164-176.compute-1.amazonaws.com" -> null
+      - public_ip                = "52.22.164.176" -> null
+      - public_ipv4_pool         = "amazon" -> null
+      - tags                     = {
+          - "Name"    = "training-vpc-tf-us-east-1a"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - tags_all                 = {
+          - "Name"    = "training-vpc-tf-us-east-1a"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - vpc                      = true -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_internet_gateway.this[0] will be destroyed
+  - resource "aws_internet_gateway" "this" {
+      - arn      = "arn:aws:ec2:us-east-1:<account-id>:internet-gateway/igw-0c3ae931bfc7837d0" -> null
+      - id       = "igw-0c3ae931bfc7837d0" -> null
+      - owner_id = "<account-id>" -> null
+      - tags     = {
+          - "Name"    = "training-vpc-tf"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - tags_all = {
+          - "Name"    = "training-vpc-tf"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - vpc_id   = "vpc-05a621fc78ef9f093" -> null
+    }
+
+  # module.vpc.aws_nat_gateway.this[0] will be destroyed
+  - resource "aws_nat_gateway" "this" {
+      - allocation_id                      = "eipalloc-06976b95356cede0f" -> null
+      - association_id                     = "eipassoc-02a015ddc6ab5c41f" -> null
+      - connectivity_type                  = "public" -> null
+      - id                                 = "nat-02e9066f05aee62a1" -> null
+      - network_interface_id               = "eni-0263b2a1a984ed809" -> null
+      - private_ip                         = "10.1.1.24" -> null
+      - public_ip                          = "52.22.164.176" -> null
+      - secondary_allocation_ids           = [] -> null
+      - secondary_private_ip_address_count = 0 -> null
+      - secondary_private_ip_addresses     = [] -> null
+      - subnet_id                          = "subnet-02e4ccb0e0a4a646d" -> null
+      - tags                               = {
+          - "Name"    = "training-vpc-tf-us-east-1a"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - tags_all                           = {
+          - "Name"    = "training-vpc-tf-us-east-1a"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+    }
+
+  # module.vpc.aws_route.private_nat_gateway[0] will be destroyed
+  - resource "aws_route" "private_nat_gateway" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - id                          = "r-rtb-056fdd863c3a947c11080289494" -> null
+      - nat_gateway_id              = "nat-02e9066f05aee62a1" -> null
+      - origin                      = "CreateRoute" -> null
+      - route_table_id              = "rtb-056fdd863c3a947c1" -> null
+      - state                       = "active" -> null
+        # (13 unchanged attributes hidden)
+
+      - timeouts {
+          - create = "5m" -> null
+        }
+    }
+
+  # module.vpc.aws_route.public_internet_gateway[0] will be destroyed
+  - resource "aws_route" "public_internet_gateway" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - gateway_id                  = "igw-0c3ae931bfc7837d0" -> null
+      - id                          = "r-rtb-024b3feece35053a71080289494" -> null
+      - origin                      = "CreateRoute" -> null
+      - route_table_id              = "rtb-024b3feece35053a7" -> null
+      - state                       = "active" -> null
+        # (13 unchanged attributes hidden)
+
+      - timeouts {
+          - create = "5m" -> null
+        }
+    }
+
+  # module.vpc.aws_route_table.private[0] will be destroyed
+  - resource "aws_route_table" "private" {
+      - arn              = "arn:aws:ec2:us-east-1:<account-id>:route-table/rtb-056fdd863c3a947c1" -> null
+      - id               = "rtb-056fdd863c3a947c1" -> null
+      - owner_id         = "<account-id>" -> null
+      - propagating_vgws = [] -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - nat_gateway_id             = "nat-02e9066f05aee62a1"
+                # (11 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name"    = "training-vpc-tf-private"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - tags_all         = {
+          - "Name"    = "training-vpc-tf-private"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - vpc_id           = "vpc-05a621fc78ef9f093" -> null
+    }
+
+  # module.vpc.aws_route_table.public[0] will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:us-east-1:<account-id>:route-table/rtb-024b3feece35053a7" -> null
+      - id               = "rtb-024b3feece35053a7" -> null
+      - owner_id         = "<account-id>" -> null
+      - propagating_vgws = [] -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-0c3ae931bfc7837d0"
+                # (11 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name"    = "training-vpc-tf-public"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - tags_all         = {
+          - "Name"    = "training-vpc-tf-public"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - vpc_id           = "vpc-05a621fc78ef9f093" -> null
+    }
+
+  # module.vpc.aws_route_table_association.private[0] will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-0379b1a7700779069" -> null
+      - route_table_id = "rtb-056fdd863c3a947c1" -> null
+      - subnet_id      = "subnet-0bef8d13cad273df4" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.private[1] will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-08c4e6076a49a53be" -> null
+      - route_table_id = "rtb-056fdd863c3a947c1" -> null
+      - subnet_id      = "subnet-07f30d4937236b64c" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.public[0] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0860e1d92e98def4f" -> null
+      - route_table_id = "rtb-024b3feece35053a7" -> null
+      - subnet_id      = "subnet-02e4ccb0e0a4a646d" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.public[1] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0b0fe44d3b437e3e8" -> null
+      - route_table_id = "rtb-024b3feece35053a7" -> null
+      - subnet_id      = "subnet-0c05cba7b350ec9c1" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_subnet.private[0] will be destroyed
+  - resource "aws_subnet" "private" {
+      - arn                                            = "arn:aws:ec2:us-east-1:<account-id>:subnet/subnet-0bef8d13cad273df4" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.1.101.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0bef8d13cad273df4" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "<account-id>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name"    = "training-vpc-tf-private-us-east-1a"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - tags_all                                       = {
+          - "Name"    = "training-vpc-tf-private-us-east-1a"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - vpc_id                                         = "vpc-05a621fc78ef9f093" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.private[1] will be destroyed
+  - resource "aws_subnet" "private" {
+      - arn                                            = "arn:aws:ec2:us-east-1:<account-id>:subnet/subnet-07f30d4937236b64c" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.1.102.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-07f30d4937236b64c" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "<account-id>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name"    = "training-vpc-tf-private-us-east-1b"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - tags_all                                       = {
+          - "Name"    = "training-vpc-tf-private-us-east-1b"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - vpc_id                                         = "vpc-05a621fc78ef9f093" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.public[0] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:<account-id>:subnet/subnet-02e4ccb0e0a4a646d" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.1.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-02e4ccb0e0a4a646d" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "<account-id>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name"    = "training-vpc-tf-public-us-east-1a"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - tags_all                                       = {
+          - "Name"    = "training-vpc-tf-public-us-east-1a"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - vpc_id                                         = "vpc-05a621fc78ef9f093" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.public[1] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:<account-id>:subnet/subnet-0c05cba7b350ec9c1" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.1.2.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0c05cba7b350ec9c1" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "<account-id>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name"    = "training-vpc-tf-public-us-east-1b"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - tags_all                                       = {
+          - "Name"    = "training-vpc-tf-public-us-east-1b"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - vpc_id                                         = "vpc-05a621fc78ef9f093" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_vpc.this[0] will be destroyed
+  - resource "aws_vpc" "this" {
+      - arn                                  = "arn:aws:ec2:us-east-1:<account-id>:vpc/vpc-05a621fc78ef9f093" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.1.0.0/16" -> null
+      - default_network_acl_id               = "acl-0357a6581b52b1e90" -> null
+      - default_route_table_id               = "rtb-0e3736cb9149f5553" -> null
+      - default_security_group_id            = "sg-0dee8917d7effc765" -> null
+      - dhcp_options_id                      = "dopt-063a31f573c2d7eec" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-05a621fc78ef9f093" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-0e3736cb9149f5553" -> null
+      - owner_id                             = "<account-id>" -> null
+      - tags                                 = {
+          - "Name"    = "training-vpc-tf"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+      - tags_all                             = {
+          - "Name"    = "training-vpc-tf"
+          - "Project" = "aws-cloud-engineer-journey"
+          - "Week"    = "8"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 19 to destroy.
+
+Changes to Outputs:
+  - private_subnets = [
+      - "subnet-0bef8d13cad273df4",
+      - "subnet-07f30d4937236b64c",
+    ] -> null
+  - public_subnets  = [
+      - "subnet-02e4ccb0e0a4a646d",
+      - "subnet-0c05cba7b350ec9c1",
+    ] -> null
+  - vpc_id          = "vpc-05a621fc78ef9f093" -> null
+
+Do you really want to destroy all resources?
+  Terraform will destroy all your managed infrastructure, as shown above.
+  There is no undo. Only 'yes' will be accepted to confirm.
+
+  Enter a value: 
+module.vpc.aws_route.public_internet_gateway[0]: Destroying... [id=r-rtb-024b3feece35053a71080289494]
+module.vpc.aws_route_table_association.public[1]: Destroying... [id=rtbassoc-0b0fe44d3b437e3e8]
+module.vpc.aws_route_table_association.public[0]: Destroying... [id=rtbassoc-0860e1d92e98def4f]
+module.vpc.aws_route_table_association.private[0]: Destroying... [id=rtbassoc-0379b1a7700779069]
+module.vpc.aws_route_table_association.private[1]: Destroying... [id=rtbassoc-08c4e6076a49a53be]
+module.vpc.aws_route.private_nat_gateway[0]: Destroying... [id=r-rtb-056fdd863c3a947c11080289494]
+module.vpc.aws_default_security_group.this[0]: Destroying... [id=sg-0dee8917d7effc765]
+module.vpc.aws_default_route_table.default[0]: Destroying... [id=rtb-0e3736cb9149f5553]
+module.vpc.aws_default_network_acl.this[0]: Destroying... [id=acl-0357a6581b52b1e90]
+module.vpc.aws_default_network_acl.this[0]: Destruction complete after 0s
+module.vpc.aws_default_security_group.this[0]: Destruction complete after 0s
+module.vpc.aws_default_route_table.default[0]: Destruction complete after 0s
+module.vpc.aws_route_table_association.public[0]: Destruction complete after 1s
+module.vpc.aws_route_table_association.private[1]: Destruction complete after 1s
+module.vpc.aws_route_table_association.private[0]: Destruction complete after 1s
+module.vpc.aws_subnet.private[1]: Destroying... [id=subnet-07f30d4937236b64c]
+module.vpc.aws_subnet.private[0]: Destroying... [id=subnet-0bef8d13cad273df4]
+module.vpc.aws_route_table_association.public[1]: Destruction complete after 1s
+module.vpc.aws_route.private_nat_gateway[0]: Destruction complete after 1s
+module.vpc.aws_route.public_internet_gateway[0]: Destruction complete after 1s
+module.vpc.aws_nat_gateway.this[0]: Destroying... [id=nat-02e9066f05aee62a1]
+module.vpc.aws_route_table.private[0]: Destroying... [id=rtb-056fdd863c3a947c1]
+module.vpc.aws_route_table.public[0]: Destroying... [id=rtb-024b3feece35053a7]
+module.vpc.aws_subnet.private[0]: Destruction complete after 1s
+module.vpc.aws_subnet.private[1]: Destruction complete after 1s
+module.vpc.aws_route_table.private[0]: Destruction complete after 1s
+module.vpc.aws_route_table.public[0]: Destruction complete after 1s
+module.vpc.aws_nat_gateway.this[0]: Still destroying... [id=nat-02e9066f05aee62a1, 00m10s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still destroying... [id=nat-02e9066f05aee62a1, 00m20s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still destroying... [id=nat-02e9066f05aee62a1, 00m30s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still destroying... [id=nat-02e9066f05aee62a1, 00m40s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still destroying... [id=nat-02e9066f05aee62a1, 00m50s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still destroying... [id=nat-02e9066f05aee62a1, 01m00s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Destruction complete after 1m1s
+module.vpc.aws_subnet.public[1]: Destroying... [id=subnet-0c05cba7b350ec9c1]
+module.vpc.aws_eip.nat[0]: Destroying... [id=eipalloc-06976b95356cede0f]
+module.vpc.aws_subnet.public[0]: Destroying... [id=subnet-02e4ccb0e0a4a646d]
+module.vpc.aws_subnet.public[0]: Destruction complete after 1s
+module.vpc.aws_subnet.public[1]: Destruction complete after 1s
+module.vpc.aws_eip.nat[0]: Destruction complete after 2s
+module.vpc.aws_internet_gateway.this[0]: Destroying... [id=igw-0c3ae931bfc7837d0]
+module.vpc.aws_internet_gateway.this[0]: Destruction complete after 0s
+module.vpc.aws_vpc.this[0]: Destroying... [id=vpc-05a621fc78ef9f093]
+module.vpc.aws_vpc.this[0]: Destruction complete after 1s
+
+Destroy complete! Resources: 19 destroyed.

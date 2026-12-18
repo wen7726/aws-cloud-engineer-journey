@@ -1,0 +1,7 @@
+[
+    {
+        "Name": "training-vpc-tf",
+        "Cidr": "10.1.0.0/16",
+        "State": "available"
+    }
+]

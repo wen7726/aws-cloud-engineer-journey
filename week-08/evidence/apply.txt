@@ -1,0 +1,63 @@
+module.vpc.aws_vpc.this[0]: Creating...
+module.vpc.aws_vpc.this[0]: Still creating... [00m10s elapsed]
+module.vpc.aws_vpc.this[0]: Creation complete after 13s [id=vpc-05a621fc78ef9f093]
+module.vpc.aws_default_security_group.this[0]: Creating...
+module.vpc.aws_default_route_table.default[0]: Creating...
+module.vpc.aws_default_network_acl.this[0]: Creating...
+module.vpc.aws_route_table.private[0]: Creating...
+module.vpc.aws_internet_gateway.this[0]: Creating...
+module.vpc.aws_subnet.private[0]: Creating...
+module.vpc.aws_route_table.public[0]: Creating...
+module.vpc.aws_subnet.private[1]: Creating...
+module.vpc.aws_subnet.public[0]: Creating...
+module.vpc.aws_subnet.public[1]: Creating...
+module.vpc.aws_default_route_table.default[0]: Creation complete after 1s [id=rtb-0e3736cb9149f5553]
+module.vpc.aws_route_table.private[0]: Creation complete after 1s [id=rtb-056fdd863c3a947c1]
+module.vpc.aws_internet_gateway.this[0]: Creation complete after 1s [id=igw-0c3ae931bfc7837d0]
+module.vpc.aws_route_table.public[0]: Creation complete after 1s [id=rtb-024b3feece35053a7]
+module.vpc.aws_eip.nat[0]: Creating...
+module.vpc.aws_route.public_internet_gateway[0]: Creating...
+module.vpc.aws_subnet.private[0]: Creation complete after 1s [id=subnet-0bef8d13cad273df4]
+module.vpc.aws_subnet.private[1]: Creation complete after 1s [id=subnet-07f30d4937236b64c]
+module.vpc.aws_subnet.public[1]: Creation complete after 1s [id=subnet-0c05cba7b350ec9c1]
+module.vpc.aws_subnet.public[0]: Creation complete after 1s [id=subnet-02e4ccb0e0a4a646d]
+module.vpc.aws_route_table_association.private[0]: Creating...
+module.vpc.aws_route_table_association.public[1]: Creating...
+module.vpc.aws_route_table_association.public[0]: Creating...
+module.vpc.aws_route_table_association.private[1]: Creating...
+module.vpc.aws_route_table_association.public[0]: Creation complete after 1s [id=rtbassoc-0860e1d92e98def4f]
+module.vpc.aws_route_table_association.public[1]: Creation complete after 1s [id=rtbassoc-0b0fe44d3b437e3e8]
+module.vpc.aws_route_table_association.private[1]: Creation complete after 1s [id=rtbassoc-08c4e6076a49a53be]
+module.vpc.aws_route_table_association.private[0]: Creation complete after 1s [id=rtbassoc-0379b1a7700779069]
+module.vpc.aws_default_network_acl.this[0]: Creation complete after 2s [id=acl-0357a6581b52b1e90]
+module.vpc.aws_route.public_internet_gateway[0]: Creation complete after 1s [id=r-rtb-024b3feece35053a71080289494]
+module.vpc.aws_default_security_group.this[0]: Creation complete after 2s [id=sg-0dee8917d7effc765]
+module.vpc.aws_eip.nat[0]: Creation complete after 2s [id=eipalloc-06976b95356cede0f]
+module.vpc.aws_nat_gateway.this[0]: Creating...
+module.vpc.aws_nat_gateway.this[0]: Still creating... [00m10s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [00m20s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [00m30s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [00m40s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [00m50s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [01m00s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [01m10s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [01m20s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [01m30s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still creating... [01m40s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Creation complete after 1m46s [id=nat-02e9066f05aee62a1]
+module.vpc.aws_route.private_nat_gateway[0]: Creating...
+module.vpc.aws_route.private_nat_gateway[0]: Creation complete after 1s [id=r-rtb-056fdd863c3a947c11080289494]
+
+Apply complete! Resources: 19 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+private_subnets = [
+  "subnet-0bef8d13cad273df4",
+  "subnet-07f30d4937236b64c",
+]
+public_subnets = [
+  "subnet-02e4ccb0e0a4a646d",
+  "subnet-0c05cba7b350ec9c1",
+]
+vpc_id = "vpc-05a621fc78ef9f093"

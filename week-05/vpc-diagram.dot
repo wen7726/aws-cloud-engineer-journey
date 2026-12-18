@@ -1,0 +1,52 @@
+digraph Week5VPC {
+  graph [rankdir=LR, bgcolor="white", pad="0.35", nodesep="0.55", ranksep="0.75", fontname="Helvetica", label="Week 5 - VPC Deep Dive", labelloc="t", fontsize=22];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#334155", fillcolor="#f8fafc", margin="0.18,0.12"];
+  edge [fontname="Helvetica", fontsize=9, color="#475569", arrowsize=0.75];
+
+  laptop [label="Administrator laptop\nSSH key stays local", fillcolor="#dbeafe", color="#2563eb"];
+  internet [label="Internet", shape=ellipse, fillcolor="#e0f2fe", color="#0284c7"];
+
+  subgraph cluster_vpc {
+    label="training-vpc  10.0.0.0/16";
+    color="#2563eb";
+    penwidth=2;
+    style="rounded";
+
+    igw [label="Internet Gateway", fillcolor="#fef3c7", color="#d97706"];
+
+    subgraph cluster_public_a {
+      label="Public subnet A  10.0.1.0/24";
+      color="#38bdf8";
+      style="rounded,dashed";
+      bastion [label="Bastion EC2\nt3.micro\nSSH from administrator /32", fillcolor="#dcfce7", color="#16a34a"];
+      nat [label="NAT Gateway\nElastic IP", fillcolor="#ffedd5", color="#ea580c"];
+    }
+
+    subgraph cluster_public_b {
+      label="Public subnet B  10.0.2.0/24";
+      color="#38bdf8";
+      style="rounded,dashed";
+      public_spare [label="Reserved for multi-AZ\npublic workloads", fillcolor="#f0f9ff", color="#7dd3fc"];
+    }
+
+    subgraph cluster_private_a {
+      label="Private subnet A  10.0.101.0/24";
+      color="#64748b";
+      style="rounded,dashed";
+      private_ec2 [label="Private EC2\nt3.micro\nSSH only from bastion SG", fillcolor="#f1f5f9", color="#475569"];
+    }
+
+    subgraph cluster_private_b {
+      label="Private subnet B  10.0.102.0/24";
+      color="#64748b";
+      style="rounded,dashed";
+      private_spare [label="Reserved for multi-AZ\nprivate workloads", fillcolor="#f8fafc", color="#94a3b8"];
+    }
+  }
+
+  laptop -> bastion [label="SSH :22"];
+  bastion -> private_ec2 [label="SSH :22\nSG reference"];
+  private_ec2 -> nat [label="0.0.0.0/0"];
+  nat -> igw [label="public route"];
+  igw -> internet [dir=both, label="egress / return"];
+}

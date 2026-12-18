@@ -1,0 +1,11 @@
+# 2026-12-18 07:35:39 UTC
+[
+    {
+        "Alarm": "high-cpu-property-api",
+        "State": "INSUFFICIENT_DATA",
+        "Threshold": 70.0
+    }
+]
+[
+    "training-dashboard"
+]

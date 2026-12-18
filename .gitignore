@@ -2,3 +2,15 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
+.terraform/
+*.tfstate
+*.tfstate.*
+week-*/.lab-state.json
+week-*/evidence/runtime/
+*.pem
+*.key
+.env
+*.tfvars
+tfplan
+*.tfplan
+.app-secret

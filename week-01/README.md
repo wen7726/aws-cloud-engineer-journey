@@ -10,6 +10,15 @@
 6. Under the AWS Shared Responsibility Model, AWS is responsible for security *of* the cloud, including its physical infrastructure.
 7. Customers are responsible for security *in* the cloud, including IAM permissions, data protection, and appropriate resource configurations.
 
+## In My Own Words
+
+The root user is the account owner and can do anything, so I protect it with MFA and avoid using it day to day.
+An IAM user such as `wendy-admin` gets only the permissions it is granted, which makes daily work safer and easier to audit.
+Because root can never be restricted, I do routine work as the IAM user and keep root for the few tasks that need it.
+Under the Shared Responsibility Model, AWS secures the cloud itself: data centers, hardware and core services.
+I am responsible for what I put in the cloud: IAM permissions, data protection, network rules and resource configuration.
+A misconfigured bucket or an over-permissive policy is my responsibility, not AWS's.
+
 ## Hands-on Labs Completed
 
 - Lab 1.1: Enabled MFA for the Root User.

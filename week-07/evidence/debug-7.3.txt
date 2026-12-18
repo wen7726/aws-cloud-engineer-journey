@@ -1,0 +1,18 @@
+# BREAK: policy scoped to table 'Property' (typo)
+{"error": "internal server error"}
+HTTP 500
+# CloudWatch error (account id masked)
+[ERROR]	2026-12-18T06:22:10.116Z	e19a0c71-e37d-43ac-bffe-79005543485f	Property lookup failed
+Traceback (most recent call last):
+  File "/var/task/handler.py", line 36, in lambda_handler
+    item = get_table().get_item(Key={"L_ListingID": listing_id}).get("Item")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lang/lib/python3.12/site-packages/boto3/resources/factory.py", line 581, in do_action
+    response = action(self, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lang/lib/python3.12/site-packages/boto3/resources/action.py", line 88, in __call__
+    response = getattr(parent.meta.client, operation_name)(*args, **params)
+           
+# FIX: restore policy to 'Properties'
+{"L_SystemPrice": 450000, "L_ListingID": "R100001", "L_Keyword2": 3, "L_City": "Sacramento"}
+HTTP 200

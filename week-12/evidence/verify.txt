@@ -1,0 +1,23 @@
+# 2026-12-18 07:35:12 UTC
+## healthy targets: 2
+## GET /health
+{"config_loaded":true,"status":"ok","version":"1.1"}
+
+## GET /properties/R100001
+{"L_City":"Sacramento","L_Keyword2":3,"L_ListingID":"R100001","L_SystemPrice":450000}
+
+## GET /properties?city=san%20jose
+[{"L_City":"San Jose","L_Keyword2":4,"L_ListingID":"R100003","L_SystemPrice":1400000},{"L_City":"San Jose","L_Keyword2":3,"L_ListingID":"R100004","L_SystemPrice":1300000}]
+
+## secret handling: the task definition references the secret by ARN only
+{
+    "secrets": [
+        {
+            "name": "APP_CONFIG_SECRET",
+            "valueFrom": "arn:aws:secretsmanager:us-east-1:<account-id>:secret:property-api/app-config-tBQGku"
+        }
+    ],
+    "plaintextEnvNames": [
+        "TABLE_NAME"
+    ]
+}
